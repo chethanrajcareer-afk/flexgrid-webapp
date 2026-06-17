@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indian Air Force Portal</title>
+<link rel="stylesheet" href="lab2fsd.css">
+</head>
+<body>
+
+<nav>
+    <h2>Indian Air Force</h2>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Fleet</a></li>
+        <li><a href="#">Recruitment</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <h1>Touch The Sky With Glory</h1>
+    <p>Join the Indian Air Force and serve the nation.</p>
+    <button onclick="openModal()">Join Now</button>
+</section>
+
+<section class="flex-section">
+    <div class="card">
+        <h3>Rafale</h3>
+        <p>Advanced multirole fighter aircraft.</p>
+    </div>
+
+    <div class="card">
+        <h3>Tejas</h3>
+        <p>Indigenous light combat aircraft.</p>
+    </div>
+
+    <div class="card">
+        <h3>Su-30 MKI</h3>
+        <p>Backbone of the Indian Air Force.</p>
+    </div>
+</section>
+
+<section class="grid-section">
+    <div class="grid-item">Apache</div>
+    <div class="grid-item">Chinook</div>
+    <div class="grid-item">C-17</div>
+    <div class="grid-item">C-130J</div>
+</section>
+
+<section class="api-section">
+    <h2>Find Your Location</h2>
+    <button onclick="getLocation()">Get Location</button>
+    <p id="location"></p>
+</section>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <span onclick="closeModal()" class="close">&times;</span>
+        <h2>Join Indian Air Force</h2>
+        <form>
+            <input type="text" placeholder="Enter Name"><br><br>
+            <input type="email" placeholder="Enter Email"><br><br>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function getLocation() {
+    if(navigator.geolocation){
+        navigator.geolocation.getCurrentPosition(function(position){
+            document.getElementById("location").innerHTML =
+            "Latitude: " + position.coords.latitude +
+            "<br>Longitude: " + position.coords.longitude;
+        });
+    }
+}
+
+function openModal(){
+    document.getElementById("modal").style.display="block";
+}
+
+function closeModal(){
+    document.getElementById("modal").style.display="none";
+}
+</script>
+
+</body>
+</html>
+```
